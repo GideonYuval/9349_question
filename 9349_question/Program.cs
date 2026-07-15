@@ -35,58 +35,15 @@ namespace _9349_question
 
         static Queue<Order> UniteOrders(Queue<Order> qOrder) //סעיף א
         {
-            Queue<Order> ret = new Queue<Order>();
-            while (!qOrder.IsEmpty()) //external loop
-            {
-                int id = qOrder.Head().GetID();
-                int count = 0;
-                Queue<Order> tmp = new Queue<Order>(); //holds orders with non matching id's
-
-                while (!qOrder.IsEmpty()) //internal
-                {
-                    //if id is like the head, update count and remove. else - put to temp
-                    Order o = qOrder.Remove();
-                    if (o.GetID() == id)
-                        count += o.GetCount();
-                    else
-                        tmp.Insert(o);
-                }
-                //restore qOrder from tmp
-                while (!tmp.IsEmpty())
-                    qOrder.Insert(tmp.Remove());
-
-
-                ret.Insert(new Order(id, count)); //add to returned Q
-            }
-
-            return ret;
+            return null;
         }
 
-        //this is O(n^2)
 
         static Queue<int> PreferredClient(Queue<Order> qOrder) //סעיף ב
         {
-            Queue<int> ret = new Queue<int>(); //counts the customers with count >=10, then the rest
-            Queue<Order> united = UniteOrders(qOrder); //unite orders
-            Queue<Order> tmp = new Queue<Order>(); //to hold the non-preferred
-
-            while (!united.IsEmpty())
-            {
-                Order o = united.Remove();
-                if (o.GetCount() >= 10) ret.Insert(o.GetCount());
-                else tmp.Insert(o);
-            }
-
-            while (!tmp.IsEmpty())
-            {
-                Order o = tmp.Remove();
-                ret.Insert(o.GetCount());
-            }
-
-            return ret;
+            return null;
         }
 
-        //O(n^2)
     }
 
     public class Order
